@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocWeft · Knowledge workspace</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        font: 16px Inter, system-ui, sans-serif;
+        color: #20312d;
+        background: #f6f8f7
+    }
+
+    button,
+    input {
+        font: inherit
+    }
+
+    button {
+        cursor: pointer;
+        border: 1px solid #dbe3df;
+        background: white;
+        border-radius: 9px;
+        padding: 10px 16px;
+        color: inherit
+    }
+
+    button:hover {
+        background: #e9f1ed
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+        outline: 3px solid #69ac89
+    }
+
+    aside {
+        position: fixed;
+        width: 240px;
+        inset: 0 auto 0 0;
+        padding: 32px 22px;
+        background: #fff;
+        border-right: 1px solid #e0e7e3
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: 750;
+        letter-spacing: -1px
+    }
+
+    .mark {
+        color: #27805d;
+        margin-right: 10px
+    }
+
+    .sub {
+        font-size: 13px;
+        color: #73837b
+    }
+
+    .nav {
+        display: grid;
+        gap: 8px;
+        margin-top: 44px
+    }
+
+    .nav button {
+        text-align: left;
+        border: 0;
+        background: none
+    }
+
+    .nav button.active {
+        background: #e5f1e9;
+        color: #226342;
+        font-weight: 650
+    }
+
+    .foot {
+        position: absolute;
+        bottom: 26px;
+        font-size: 14px;
+        color: #718078
+    }
+
+    main {
+        margin-left: 240px;
+        padding: 0 48px 50px;
+        max-width: 1600px
+    }
+
+    header {
+        height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #e0e7e3
+    }
+
+    .pill {
+        font-size: 13px;
+        border-radius: 20px;
+        padding: 6px 12px;
+        background: #e7eeeb;
+        color: #527363
+    }
+
+    .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 42px 0 28px
+    }
+
+    h1 {
+        font-size: 34px;
+        letter-spacing: -1.2px;
+        margin: 0 0 10px
+    }
+
+    p {
+        color: #6b7b73;
+        line-height: 1.6;
+        margin: 0
+    }
+
+    .primary {
+        background: #246a4c;
+        color: white;
+        border-color: #246a4c
+    }
+
+    .primary:hover {
+        background: #185438
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px
+    }
+
+    .card {
+        background: #fff;
+        border: 1px solid #e0e7e3;
+        border-radius: 14px;
+        padding: 24px
+    }
+
+    .metric {
+        font-size: 32px;
+        font-weight: 650;
+        margin: 12px 0 5px
+    }
+
+    .green {
+        color: #26825c;
+        font-size: 13px
+    }
+
+    .section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 38px 0 18px
+    }
+
+    h2 {
+        font-size: 19px;
+        margin: 0
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px
+    }
+
+    .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: #e7eeff;
+        color: #526caf;
+        display: grid;
+        place-items: center;
+        font-weight: 750;
+        margin-bottom: 24px
+    }
+
+    .card h3 {
+        margin: 0 0 6px;
+        font-size: 19px
+    }
+
+    .meta {
+        display: flex;
+        justify-content: space-between;
+        margin: 28px 0 18px;
+        font-size: 14px;
+        color: #738078
+    }
+
+    .card button {
+        width: 100%
+    }
+
+    .activity {
+        margin-top: 28px
+    }
+
+    .row {
+        padding: 17px 0;
+        border-bottom: 1px solid #edf0ee;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 14px
+    }
+
+    .row:last-child {
+        border: 0
+    }
+
+    .callout {
+        background: #eaf3ee;
+        border: 1px solid #d2e5d9;
+        border-radius: 14px;
+        padding: 24px;
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px
+    }
+
+    .split {
+        display: grid;
+        grid-template-columns: 1.7fr 1fr;
+        gap: 24px
+    }
+
+    .question {
+        background: #eaf3ee;
+        padding: 18px;
+        border-radius: 10px;
+        margin: 20px 0
+    }
+
+    .answer {
+        line-height: 1.8;
+        color: #40574a
+    }
+
+    .cite {
+        display: inline-block;
+        color: #246a4c;
+        background: #eaf3ee;
+        padding: 2px 9px;
+        border: 0;
+        font-size: 13px
+    }
+
+    .search {
+        display: flex;
+        gap: 10px;
+        margin-top: 26px
+    }
+
+    input {
+        width: 100%;
+        border: 1px solid #dce4df;
+        padding: 14px;
+        border-radius: 9px;
+        background: white
+    }
+
+    progress {
+        width: 100%;
+        accent-color: #26704f;
+        height: 14px;
+        margin: 20px 0
+    }
+
+    .hidden {
+        display: none
+    }
+
+    dialog {
+        border: 1px solid #d5e0d9;
+        border-radius: 18px;
+        padding: 30px;
+        width: 440px;
+        max-width: 90vw
+    }
+
+    dialog::backdrop {
+        background: #142b2266
+    }
+
+    dialog input {
+        margin: 10px 0 20px
+    }
+
+    small {
+        font-size: 13px;
+        color: #718078
+    }
+
+    @media(max-width:1050px) {
+        aside {
+            width: 190px
+        }
+
+        main {
+            margin-left: 190px;
+            padding: 0 24px 30px
+        }
+
+        .grid {
+            grid-template-columns: 1fr
+        }
+
+        .split {
+            grid-template-columns: 1fr
+        }
+    }
+
+    @media(max-width:650px) {
+        aside {
+            position: static;
+            width: auto;
+            padding: 20px
+        }
+
+        .nav {
+            display: flex;
+            overflow: auto;
+            margin: 20px 0 0
+        }
+
+        .foot {
+            display: none
+        }
+
+        main {
+            margin: 0;
+            padding: 0 20px 30px
+        }
+
+        .heading {
+            align-items: start;
+            gap: 15px
+        }
+
+        .heading h1 {
+            font-size: 27px
+        }
+
+        .stats {
+            grid-template-columns: 1fr
+        }
+
+        .callout {
+            align-items: start;
+            flex-direction: column
+        }
+
+        header {
+            height: 65px
+        }
+
+        .search {
+            flex-direction: column
+        }
+    }
+</style>
+<aside>
+    <div class="logo"><span class="mark">▧</span>DocWeft</div>
+    <div class="sub" style="margin:8px 0 0 30px">Your knowledge, connected.</div>
+    <nav class="nav"><button data-view="dashboard" class="active">▦ &nbsp; Overview</button><button
+            data-view="knowledge">▤ &nbsp; Knowledge bases</button><button data-view="ask">✧ &nbsp; Ask your
+            docs</button><button data-view="crawl">◷ &nbsp; Crawl activity</button></nav>
+    <div class="foot">PS &nbsp; Personal workspace<br><br><span class="pill">Interactive UI prototype</span></div>
+</aside>
+<main>
+    <header><span>Workspace <span style="color:#9aa69f"> / </span> <span id="breadcrumb">Overview</span></span><span
+            class="pill">Sample data · Demo</span></header>
+    <div id="content"></div>
+</main>
+<dialog id="new">
+    <form id="create">
+        <h2>Create a knowledge base</h2>
+        <p style="margin:10px 0 22px">Give your documentation a home.</p><label for="name">Name</label><input id="name"
+            required placeholder="My product docs" maxlength="60"><label for="url">Documentation URL</label><input
+            id="url" type="url" required placeholder="https://docs.example.com"><small>This demo simulates crawling. No
+            website is fetched.</small>
+        <div style="display:flex;justify-content:end;gap:10px;margin-top:22px"><button type="button"
+                onclick="document.querySelector('dialog').close()">Cancel</button><button class="primary">Create
+                knowledge base</button></div>
+    </form>
+</dialog>
+<script>
+    const content = document.querySelector('#content'); let bases = [{ name: 'Django documentation', url: 'docs.djangoproject.com', pages: 24, icon: 'Dj', color: '#e6f2e9' }, { name: 'Next.js handbook', url: 'nextjs.org/docs', pages: 18, icon: 'N', color: '#edf0f3' }, { name: 'Acme API reference', url: 'docs.acme.example', pages: 12, icon: 'A', color: '#ede9fa' }]; let selected = 0, view = 'dashboard', count = 0, timer = null; const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); function cards() { return bases.map((b, i) => `<article class="card"><div class="icon" style="background:${b.color}">${b.icon}</div><h3>${esc(b.name)}</h3><p style="font-size:14px">${esc(b.url)}</p><div class="meta"><span>${b.pages} pages indexed</span><span class="green">Ready to explore</span></div><button onclick="selected=${i};show('ask')">Explore knowledge base</button></article>`).join('') } function show(v) { view = v; document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v)); document.querySelector('#breadcrumb').textContent = ({ dashboard: 'Overview', knowledge: 'Knowledge bases', ask: 'Ask your docs', crawl: 'Crawl activity' })[v]; if (v === 'dashboard' || v === 'knowledge') { content.innerHTML = `<div class="heading"><div><h1>${v === 'dashboard' ? 'A home for your knowledge.' : 'Your knowledge bases'}</h1><p>Collect your docs. Connect the dots. Find answers you can trust.</p></div><button class="primary" onclick="document.querySelector('dialog').showModal()">＋ New knowledge base</button></div>${v === 'dashboard' ? `<div class="stats"><div class="card"><p>Knowledge bases</p><div class="metric">${bases.length.toString().padStart(2, '0')}</div><span class="green">All your sources in one place</span></div><div class="card"><p>Pages indexed</p><div class="metric">${bases.reduce((a, b) => a + b.pages, 0)}</div><span class="green">Searchable, with source links</span></div><div class="card"><p>Questions answered</p><div class="metric">128</div><small>Illustrative workspace activity</small></div></div>` : ''}<div class="section"><h2>Knowledge bases</h2><small>Your private library</small></div><div class="grid">${cards()}</div><div class="callout"><div><h2>Good answers start with your sources.</h2><p style="margin-top:6px">Ask a question and follow every answer back to its documentation.</p></div><button onclick="show('ask')">Ask your first question</button></div><div class="card activity"><h2>Recent activity</h2><div class="row"><span>Django documentation refreshed <small>· 3 pages updated</small></span><small>12 minutes ago</small></div><div class="row"><span>Next.js handbook indexed <small>· 18 pages</small></span><small>1 hour ago</small></div><div class="row"><span>Acme API reference created</span><small>Yesterday</small></div></div>` } if (v === 'ask') { content.innerHTML = `<div class="heading"><div><h1>Answers, with a paper trail.</h1><p>${esc(bases[selected].name)} · ${bases[selected].pages} indexed pages</p></div><button onclick="show('knowledge')">Switch source</button></div><div class="split"><section class="card"><span class="pill">✧ Ask your docs</span><div id="response"><div class="question">How does this workspace keep answers trustworthy?</div><div class="answer">DocWeft retrieves relevant passages from your selected knowledge base before composing an answer. Each citation opens the evidence behind the explanation. <button class="cite" onclick="evidence()">1</button><br><br>If the documentation doesn't contain enough information, the app should tell you instead of inventing an answer.<br><br><small>Illustrative response for this UI demo.</small></div></div><form id="askform" class="search"><input aria-label="Question" id="question" required placeholder="Ask something about your documentation…"><button class="primary">Ask</button></form><div style="margin-top:15px"><button onclick="document.querySelector('#question').value='How are source citations displayed?'">Try a sample question</button></div></section><section class="card" id="evidence"><h2>Source evidence</h2><p style="margin-top:16px">Select a citation to inspect the supporting passage.</p><div class="question"><small>EXAMPLE DOCUMENT</small><h3>Grounded answers</h3><p>Answers should include links to the passages used to support them.</p></div><small>Demo excerpt · no live retrieval</small></section></div>`; document.querySelector('#askform').onsubmit = e => { e.preventDefault(); const q = document.querySelector('#question').value; document.querySelector('#response').innerHTML = `<div class="question">${esc(q)}</div><p class="answer">This prototype demonstrates the question-and-citation flow. A connected DocWeft backend would search your selected documentation and return supported passages here. <button class="cite" onclick="evidence()">1</button></p><p style="margin-top:16px"><small>Demo response — no AI request was made.</small></p>`; document.querySelector('#question').value = '' } } if (v === 'crawl') { content.innerHTML = `<div class="heading"><div><h1>Watch your knowledge grow.</h1><p>Follow each page from discovery to a searchable source.</p></div><button class="primary" onclick="start()">${count === 25 ? 'Run again' : 'Simulate a crawl'}</button></div><section class="card"><div class="section" style="margin:0"><h2>${esc(bases[selected].name)}</h2><span class="pill" id="state">${count === 25 ? 'Completed' : 'Ready'}</span></div><progress id="bar" value="${count}" max="25"></progress><p id="counter">${count} of 25 sample pages processed</p><div id="logs" style="margin-top:20px"></div><button style="margin-top:20px" onclick="clearInterval(timer);timer=null;document.querySelector('#state').textContent='Paused'">Pause simulation</button></section><p style="margin-top:20px">Simulation only. This preview does not crawl websites or use model credits.</p>` } } function evidence() { document.querySelector('#evidence').style.borderColor = '#27805d'; document.querySelector('#evidence').scrollIntoView({ behavior: 'smooth', block: 'nearest' }) } function start() { clearInterval(timer); count = 0; show('crawl'); timer = setInterval(() => { count++; if (view === 'crawl') { document.querySelector('#bar').value = count; document.querySelector('#counter').textContent = count + ' of 25 sample pages processed'; document.querySelector('#state').textContent = count === 25 ? 'Completed' : 'Indexing'; document.querySelector('#logs').innerHTML = `<div class="row"><span>✓ /documentation/section-${count}</span><span class="green">Indexed</span></div><div class="row"><span>✓ Content cleaned and structured</span><small>Demo pipeline</small></div>` } if (count >= 25) { clearInterval(timer); timer = null } }, 250) } document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => show(b.dataset.view)); document.querySelector('#create').onsubmit = e => { e.preventDefault(); bases.push({ name: document.querySelector('#name').value, url: new URL(document.querySelector('#url').value).hostname, pages: 0, icon: 'D', color: '#e7f2ec' }); selected = bases.length - 1; document.querySelector('dialog').close(); e.target.reset(); count = 0; show('crawl') }; show('dashboard');
+</script>
+
+</html>
